@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de Controle de Produção.">
+    <title>Profissionais | Controle de Produção</title>
+
+    <!-- CSS-->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/profissionais.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/api.js" defer></script>
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/profissionais.js" defer></script>
+</head>
+<body class="app-page">
+
+    <!-- Estrutura principal da aplicação -->
+    <div class="app-layout">
+
+        <!-- Menu lateral de navegação -->
+        <aside class="sidebar">
+
+            <!-- Logo e identificação do sistema -->
+            <a class="sidebar-brand" href="../links/dashboard.html">
+                <img src="../assets/logomarca.png"
+                     alt="Logo Controle de Produção" class="sidebar-logo">
+                <span>Controle de Produção</span>
+            </a>
+            <!-- Fim sidebar-brand -->
+
+            <!-- Links de navegação entre as páginas -->
+            <nav class="sidebar-nav" aria-label="Menu principal">
+                <a href="../links/dashboard.html">Dashboard</a>
+                <a href="../links/pacientes.html">Pacientes</a>
+                <a href="../links/profissionais.html" aria-current="page">Profissionais</a>
+                <a href="../links/atendimentos.html">Atendimentos</a>
+                <a href="../links/relatorios.html">Relatórios</a>
+            </nav>
+            <!-- Fim sidebar-nav -->
+
+            <!-- Botão para encerrar a sessão -->
+            <button type="button" id="logout-button" class="btn-logout">
+                Sair
+            </button>
+
+        </aside>
+        <!-- Fim sidebar -->
+
+        <!-- Conteúdo principal da página -->
+        <main class="main-content">
+
+            <!-- Cabeçalho da página -->
+            <header class="page-header">
+
+                <!-- Título e identificação do sistema -->
+                <div>
+                    <p class="eyebrow">CONTROLE DE PRODUÇÃO</p>
+                    <h1>Profissionais</h1>
+                </div>
+                <!-- Fim identificação da página -->
+
+                <!-- Identificação do usuário autenticado -->
+                <div class="user-area">
+                    <span id="user-name">Usuário</span>
+                </div>
+                <!-- Fim user-area -->
+
+            </header>
+            <!-- Fim page-header -->
+
+            <!-- Seção de cadastro e consulta de profissionais -->
+            <section class="content-panel">
+
+                <!-- Título e botão de cadastro -->
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Profissionais cadastrados</h2>
+                        <p>Consulte os profissionais e suas especialidades.</p>
+                    </div>
+                    <!-- Fim título e descrição -->
+
+                    <!-- Botão para exibir o formulário de cadastro -->
+                    <button type="button" id="show-professional-form" class="btn-primary">
+                        Novo profissional
+                    </button>
+
+                </div>
+                <!-- Fim section-heading -->
+
+                <!-- Formulário de cadastro de profissionais -->
+                <form id="professional-form" hidden>
+
+                    <!-- Organização dos campos do formulário -->
+                    <div class="form-grid">
+
+                        <!-- Campo para nome completo -->
+                        <div class="form-group">
+                            <label for="professional-name">Nome completo</label>
+                            <input type="text" id="professional-name" name="nome" required>
+                        </div>
+                        <!-- Fim campo nome -->
+
+                        <!-- Campo para e-mail -->
+                        <div class="form-group">
+                            <label for="professional-email">E-mail</label>
+                            <input type="email" id="professional-email" name="email">
+                        </div>
+                        <!-- Fim campo e-mail -->
+
+                        <!-- Seleção da especialidade -->
+                        <div class="form-group">
+                            <label for="professional-specialty">Especialidade</label>
+                            <select id="professional-specialty" name="especialidade">
+                                <option value="">Selecione</option>
+                            </select>
+                        </div>
+                        <!-- Fim campo especialidade -->
+
+                    </div>
+                    <!-- Fim form-grid -->
+
+                    <!-- Botão para salvar o profissional -->
+                    <button type="submit" class="btn-primary">
+                        Salvar profissional
+                    </button>
+
+                    <!-- Área para mensagens de retorno do cadastro -->
+                    <p id="professional-message" class="form-message" role="alert"></p>
+
+                </form>
+                <!-- Fim professional-form -->
+
+                <!-- Container da tabela de profissionais -->
+                <div class="table-wrapper">
+
+                    <!-- Tabela de profissionais cadastrados -->
+                    <table>
+
+                        <!-- Cabeçalho da tabela -->
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Especialidade</th>
+                                <th>E-mail</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <!-- Fim thead -->
+
+                        <!-- Corpo da tabela preenchido pelo JavaScript -->
+                        <tbody id="professionals-table-body">
+                            <tr>
+                                <td colspan="4">Nenhum profissional carregado.</td>
+                            </tr>
+                        </tbody>
+                        <!-- Fim tbody -->
+
+                    </table>
+                    <!-- Fim table -->
+
+                </div>
+                <!-- Fim table-wrapper -->
+
+            </section>
+            <!-- Fim content-panel -->
+
+        </main>
+        <!-- Fim main-content -->
+
+    </div>
+    <!-- Fim app-layout -->
+
+</body>
+<!-- Fim body -->
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de Controle de Produção.">
+    <title>Dashboard | Controle de Produção</title>
+
+    <!-- CSS-->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/api.js" defer></script>
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/dashboard.js" defer></script>
+</head>
+<body class="app-page">
+
+    <!-- Estrutura principal da aplicação -->
+    <div class="app-layout">
+
+        <!-- Menu lateral de navegação -->
+        <aside class="sidebar">
+
+            <!-- Logo e identificação do sistema -->
+            <a class="sidebar-brand" href="dashboard.html">
+                <img src="../assets/logomarca.png"
+                     alt="Logo Controle de Produção" class="sidebar-logo">
+                <span>Controle de Produção</span>
+            </a>
+            <!-- Fim sidebar-brand -->
+
+            <!-- Links de navegação entre as páginas -->
+            <nav class="sidebar-nav" aria-label="Menu principal">
+                <a href="../links/dashboard.html" aria-current="page">Dashboard</a>
+                <a href="../links/pacientes.html">Pacientes</a>
+                <a href="../links/profissionais.html">Profissionais</a>
+                <a href="../links/atendimentos.html">Atendimentos</a>
+                <a href="../links/relatorios.html">Relatórios</a>
+            </nav>
+            <!-- Fim sidebar-nav -->
+
+            <!-- Botão para encerrar a sessão -->
+            <button type="button" id="logout-button" class="btn-logout">
+                Sair
+            </button>
+
+        </aside>
+        <!-- Fim sidebar -->
+
+        <!-- Conteúdo principal da página -->
+        <main class="main-content">
+
+            <!-- Cabeçalho da página -->
+            <header class="page-header">
+
+                <!-- Título e identificação do sistema -->
+                <div>
+                    <p class="eyebrow">CONTROLE DE PRODUÇÃO</p>
+                    <h1>Dashboard</h1>
+                </div>
+                <!-- Fim identificação da página -->
+
+                <!-- Identificação do usuário autenticado -->
+                <div class="user-area">
+                    <span id="user-name">Usuário</span>
+                </div>
+                <!-- Fim user-area -->
+
+            </header>
+            <!-- Fim page-header -->
+
+            <!-- Filtros para selecionar o período dos indicadores -->
+            <section class="filter-section" aria-label="Filtros do dashboard">
+
+                <label for="period-filter">Período</label>
+
+                <!-- Opções de visualização semanal e mensal -->
+                <select id="period-filter" name="period">
+                    <option value="week">Esta semana</option>
+                    <option value="month" selected>Este mês</option>
+                </select>
+
+            </section>
+            <!-- Fim filter-section -->
+
+            <!-- Indicadores resumidos da produção -->
+            <section class="summary-grid" aria-label="Indicadores de produção">
+
+                <!-- Total de atendimentos realizados -->
+                <article class="summary-card">
+                    <h2>Atendimentos</h2>
+                    <p id="total-attendances" class="summary-value">0</p>
+                    <span>Registros no período</span>
+                </article>
+                <!-- Fim card atendimentos -->
+
+                <!-- Total de pacientes atendidos -->
+                <article class="summary-card">
+                    <h2>Pacientes</h2>
+                    <p id="total-patients" class="summary-value">0</p>
+                    <span>Pacientes atendidos</span>
+                </article>
+                <!-- Fim card pacientes -->
+
+                <!-- Total de profissionais com produção -->
+                <article class="summary-card">
+                    <h2>Profissionais</h2>
+                    <p id="total-professionals" class="summary-value">0</p>
+                    <span>Com produção registrada</span>
+                </article>
+                <!-- Fim card profissionais -->
+
+            </section>
+            <!-- Fim summary-grid -->
+
+            <!-- Painel de resumo da produção -->
+            <section class="dashboard-panel">
+
+                <h2>Resumo da produção</h2>
+
+                <!-- Mensagem exibida quando ainda não existem registros -->
+                <div id="dashboard-empty-state" class="empty-state">
+
+                    <h3>A produção ainda não possui registros</h3>
+
+                    <p>
+                        Assim que os atendimentos forem cadastrados,
+                        os indicadores deste painel serão atualizados.
+                    </p>
+
+                    <!-- Atalho para registrar um novo atendimento -->
+                    <a href="atendimentos.html" class="btn-primary">
+                        Registrar atendimento
+                    </a>
+
+                </div>
+                <!-- Fim dashboard-empty-state -->
+
+                <!-- Área para exibir os dados da produção -->
+                <div id="dashboard-data" hidden>
+
+                    <!-- Conteúdo preenchido dinamicamente pelo JavaScript -->
+                    <div id="production-summary"></div>
+                    <!-- Fim production-summary -->
+
+                </div>
+                <!-- Fim dashboard-data -->
+
+            </section>
+            <!-- Fim dashboard-panel -->
+
+        </main>
+        <!-- Fim main-content -->
+
+    </div>
+    <!-- Fim app-layout -->
+
+</body>
+<!-- Fim body -->
+</html>

@@ -1,0 +1,64 @@
+
+/* =========================================================
+   CONTROLE DE PRODUÇÃO
+   Arquivo: pacientes.css
+   Finalidade: estilização da página de pacientes
+   ========================================================= */
+
+
+/* =========================================================
+   1. FORMULÁRIO DE PACIENTES
+   Cadastro de novos pacientes
+   ========================================================= */
+
+#patient-form {
+    margin-bottom: 25px;
+    padding: 22px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-padrao);
+    background-color: var(--cor-areia);
+}
+
+/* Organização dos campos */
+#patient-form .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Botão de cadastro */
+#patient-form .btn-primary {
+    min-width: 150px;
+}
+
+
+/* =========================================================
+   2. LISTAGEM DE PACIENTES
+   Apresentação dos registros cadastrados
+   ========================================================= */
+
+#patients-table-body td {
+    vertical-align: middle;
+}
+
+/* Mensagem quando não houver registros */
+#patients-table-body:empty::after {
+    content: "";
+}
+
+
+/* =========================================================
+   3. RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    /* Campos em uma única coluna */
+    #patient-form .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Formulário com espaçamento reduzido */
+    #patient-form {
+        padding: 16px;
+    }
+
+}

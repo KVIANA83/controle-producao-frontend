@@ -1,0 +1,97 @@
+
+/* =========================================================
+   CONTROLE DE PRODUÇÃO
+   Arquivo: relatorios.css
+   Finalidade: estilização da página de relatórios
+   ========================================================= */
+
+
+/* =========================================================
+   1. FORMULÁRIO DE FILTROS
+   Consulta de produção por período
+   ========================================================= */
+
+#report-filter-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 22px;
+}
+
+/* Campos de data */
+#report-filter-form .form-group {
+    flex: 1;
+    min-width: 180px;
+}
+
+/* Botão de consulta */
+#report-filter-form .btn-primary {
+    min-width: 130px;
+}
+
+
+/* =========================================================
+   2. MENSAGENS DA CONSULTA
+   Apresentação de avisos e retornos
+   ========================================================= */
+
+#report-message {
+    min-height: 20px;
+}
+
+
+/* =========================================================
+   3. RESULTADOS DOS RELATÓRIOS
+   Área de apresentação das informações consultadas
+   ========================================================= */
+
+#report-results {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Tabelas que eventualmente forem apresentadas nos resultados */
+#report-results table {
+    margin-top: 15px;
+}
+
+/* Espaçamento entre resultados */
+#report-results > * {
+    margin-bottom: 18px;
+}
+
+
+/* =========================================================
+   4. ESTADO VAZIO
+   Mensagem antes da realização da consulta
+   ========================================================= */
+
+#report-empty-state {
+    margin-top: 18px;
+}
+
+
+/* =========================================================
+   5. RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    /* Organiza os filtros verticalmente */
+    #report-filter-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    /* Campos ocupam toda a largura */
+    #report-filter-form .form-group {
+        width: 100%;
+    }
+
+    /* Botão ocupa toda a largura */
+    #report-filter-form .btn-primary {
+        width: 100%;
+    }
+
+}

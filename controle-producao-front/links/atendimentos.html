@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de Controle de Produção.">
+    <title>Atendimentos | Controle de Produção</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/atendimentos.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/api.js" defer></script>
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/atendimentos.js" defer></script>
+</head>
+<body class="app-page">
+
+    <!-- Estrutura principal da aplicação -->
+    <div class="app-layout">
+
+        <!-- Menu lateral de navegação -->
+        <aside class="sidebar">
+
+            <!-- Logo e identificação do sistema -->
+            <a class="sidebar-brand" href="../links/dashboard.html">
+                <img src="../assets/logomarca.png"
+                     alt="Logo Controle de Produção" class="sidebar-logo">
+                <span>Controle de Produção</span>
+            </a>
+            <!-- Fim sidebar-brand -->
+
+            <!-- Links de navegação entre as páginas -->
+            <nav class="sidebar-nav" aria-label="Menu principal">
+                <a href="../links/dashboard.html">Dashboard</a>
+                <a href="../links/pacientes.html">Pacientes</a>
+                <a href="../links/profissionais.html">Profissionais</a>
+                <a href="../links/atendimentos.html" aria-current="page">Atendimentos</a>
+                <a href="../links/relatorios.html">Relatórios</a>
+            </nav>
+            <!-- Fim sidebar-nav -->
+
+            <!-- Botão para encerrar a sessão -->
+            <button type="button" id="logout-button" class="btn-logout">
+                Sair
+            </button>
+
+        </aside>
+        <!-- Fim sidebar -->
+
+        <!-- Conteúdo principal da página -->
+        <main class="main-content">
+
+            <!-- Cabeçalho da página -->
+            <header class="page-header">
+
+                <!-- Título e identificação do sistema -->
+                <div>
+                    <p class="eyebrow">CONTROLE DE PRODUÇÃO</p>
+                    <h1>Atendimentos</h1>
+                </div>
+                <!-- Fim identificação da página -->
+
+                <!-- Identificação do usuário autenticado -->
+                <div class="user-area">
+                    <span id="user-name">Usuário</span>
+                </div>
+                <!-- Fim user-area -->
+
+            </header>
+            <!-- Fim page-header -->
+
+            <!-- Seção de cadastro de atendimento -->
+            <section class="content-panel">
+
+                <!-- Título e orientação do formulário -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Registrar atendimento</h2>
+                        <p>Preencha os dados do atendimento realizado.</p>
+                    </div>
+                    <!-- Fim título e orientação -->
+                </div>
+                <!-- Fim section-heading -->
+
+                <!-- Formulário para registrar um atendimento -->
+                <form id="attendance-form">
+
+                    <!-- Organização dos campos do formulário -->
+                    <div class="form-grid">
+
+                        <!-- Seleção do paciente -->
+                        <div class="form-group">
+                            <label for="attendance-patient">Paciente</label>
+                            <select id="attendance-patient" name="paciente" required>
+                                <option value="">Selecione o paciente</option>
+                            </select>
+                        </div>
+                        <!-- Fim campo paciente -->
+
+                        <!-- Seleção do profissional -->
+                        <div class="form-group">
+                            <label for="attendance-professional">Profissional</label>
+                            <select id="attendance-professional" name="profissional" required>
+                                <option value="">Selecione o profissional</option>
+                            </select>
+                        </div>
+                        <!-- Fim campo profissional -->
+
+                        <!-- Data do atendimento -->
+                        <div class="form-group">
+                            <label for="attendance-date">Data</label>
+                            <input type="date" id="attendance-date" name="data" required>
+                        </div>
+                        <!-- Fim campo data -->
+
+                        <!-- Seleção da especialidade -->
+                        <div class="form-group">
+                            <label for="attendance-specialty">Especialidade</label>
+                            <select id="attendance-specialty" name="especialidade">
+                                <option value="">Selecione a especialidade</option>
+                            </select>
+                        </div>
+                        <!-- Fim campo especialidade -->
+
+                        <!-- Observações adicionais -->
+                        <div class="form-group">
+                            <label for="attendance-notes">Observações</label>
+                            <textarea id="attendance-notes" name="observacoes" rows="3"></textarea>
+                        </div>
+                        <!-- Fim campo observações -->
+
+                    </div>
+                    <!-- Fim form-grid -->
+
+                    <!-- Botão para salvar o atendimento -->
+                    <button type="submit" class="btn-primary">
+                        Salvar atendimento
+                    </button>
+
+                    <!-- Área para mensagens de retorno -->
+                    <p id="attendance-message" class="form-message" role="alert"></p>
+
+                </form>
+                <!-- Fim attendance-form -->
+
+            </section>
+            <!-- Fim section cadastro de atendimento -->
+
+            <!-- Seção de consulta dos atendimentos registrados -->
+            <section class="content-panel">
+
+                <!-- Título da seção -->
+                <h2>Atendimentos registrados</h2>
+
+                <!-- Container da tabela -->
+                <div class="table-wrapper">
+
+                    <!-- Tabela de atendimentos -->
+                    <table>
+
+                        <!-- Cabeçalho da tabela -->
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Paciente</th>
+                                <th>Profissional</th>
+                                <th>Especialidade</th>
+                            </tr>
+                        </thead>
+                        <!-- Fim thead -->
+
+                        <!-- Corpo da tabela preenchido pelo JavaScript -->
+                        <tbody id="attendances-table-body">
+                            <tr>
+                                <td colspan="4">Nenhum atendimento carregado.</td>
+                            </tr>
+                        </tbody>
+                        <!-- Fim tbody -->
+
+                    </table>
+                    <!-- Fim table -->
+
+                </div>
+                <!-- Fim table-wrapper -->
+
+            </section>
+            <!-- Fim section consulta de atendimentos -->
+
+        </main>
+        <!-- Fim main-content -->
+
+    </div>
+    <!-- Fim app-layout -->
+
+</body>
+<!-- Fim body -->
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de Controle de Produção.">
+    <title>Pacientes | Controle de Produção</title>
+    
+    <!-- CSS-->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pacientes.css">
+    
+    <!-- JAVASCRIPT -->
+    <script src="../js/api.js" defer></script>
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/pacientes.js" defer></script>
+</head>
+<body class="app-page">
+
+    <!-- Estrutura principal da aplicação -->
+    <div class="app-layout">
+
+        <!-- Menu lateral de navegação -->
+        <aside class="sidebar">
+
+            <!-- Logo e identificação do sistema -->
+            <a class="sidebar-brand" href="../links/dashboard.html">
+                <img src="../assets/logomarca.png"
+                     alt="Logo Controle de Produção" class="sidebar-logo">
+                <span>Controle de Produção</span>
+            </a>
+            <!-- Fim sidebar-brand -->
+
+            <!-- Links de navegação entre as páginas -->
+            <nav class="sidebar-nav" aria-label="Menu principal">
+                <a href="../links/dashboard.html">Dashboard</a>
+                <a href="../links/pacientes.html" aria-current="page">Pacientes</a>
+                <a href="../links/profissionais.html">Profissionais</a>
+                <a href="../links/atendimentos.html">Atendimentos</a>
+                <a href="../links/relatorios.html">Relatórios</a>
+            </nav>
+            <!-- Fim sidebar-nav -->
+
+            <!-- Botão para encerrar a sessão -->
+            <button type="button" id="logout-button" class="btn-logout">
+                Sair
+            </button>
+
+        </aside>
+        <!-- Fim sidebar -->
+
+        <!-- Conteúdo principal da página -->
+        <main class="main-content">
+
+            <!-- Cabeçalho da página -->
+            <header class="page-header">
+
+                <!-- Título e identificação do sistema -->
+                <div>
+                    <p class="eyebrow">CONTROLE DE PRODUÇÃO</p>
+                    <h1>Pacientes</h1>
+                </div>
+                <!-- Fim identificação da página -->
+
+                <!-- Identificação do usuário autenticado -->
+                <div class="user-area">
+                    <span id="user-name">Usuário</span>
+                </div>
+                <!-- Fim user-area -->
+
+            </header>
+            <!-- Fim page-header -->
+
+            <!-- Seção de cadastro e consulta de pacientes -->
+            <section class="content-panel">
+
+                <!-- Título e botão para abrir o formulário -->
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Cadastro de pacientes</h2>
+                        <p>Consulte e mantenha os dados dos pacientes.</p>
+                    </div>
+                    <!-- Fim título e descrição -->
+
+                    <!-- Botão para exibir o formulário de cadastro -->
+                    <button type="button" id="show-patient-form" class="btn-primary">
+                        Novo paciente
+                    </button>
+
+                </div>
+                <!-- Fim section-heading -->
+
+                <!-- Formulário de cadastro de pacientes -->
+                <form id="patient-form" hidden>
+
+                    <!-- Organização dos campos do formulário -->
+                    <div class="form-grid">
+
+                        <!-- Campo para nome completo -->
+                        <div class="form-group">
+                            <label for="patient-name">Nome completo</label>
+                            <input type="text" id="patient-name" name="nome" required>
+                        </div>
+                        <!-- Fim campo nome -->
+
+                        <!-- Campo para CPF -->
+                        <div class="form-group">
+                            <label for="patient-document">CPF</label>
+                            <input type="text" id="patient-document" name="cpf">
+                        </div>
+                        <!-- Fim campo CPF -->
+
+                        <!-- Campo para telefone -->
+                        <div class="form-group">
+                            <label for="patient-phone">Telefone</label>
+                            <input type="tel" id="patient-phone" name="telefone">
+                        </div>
+                        <!-- Fim campo telefone -->
+
+                    </div>
+                    <!-- Fim form-grid -->
+
+                    <!-- Botão para salvar o cadastro -->
+                    <button type="submit" class="btn-primary">
+                        Salvar paciente
+                    </button>
+
+                    <!-- Área para mensagens de retorno do cadastro -->
+                    <p id="patient-message" class="form-message" role="alert"></p>
+
+                </form>
+                <!-- Fim patient-form -->
+
+                <!-- Container da tabela de pacientes -->
+                <div class="table-wrapper">
+
+                    <!-- Tabela de pacientes cadastrados -->
+                    <table>
+
+                        <!-- Cabeçalho da tabela -->
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>CPF</th>
+                                <th>Telefone</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <!-- Fim thead -->
+
+                        <!-- Corpo da tabela preenchido pelo JavaScript -->
+                        <tbody id="patients-table-body">
+                            <tr>
+                                <td colspan="4">Nenhum paciente carregado.</td>
+                            </tr>
+                        </tbody>
+                        <!-- Fim tbody -->
+
+                    </table>
+                    <!-- Fim table -->
+
+                </div>
+                <!-- Fim table-wrapper -->
+
+            </section>
+            <!-- Fim content-panel -->
+
+        </main>
+        <!-- Fim main-content -->
+
+    </div>
+    <!-- Fim app-layout -->
+
+</body>
+<!-- Fim body -->
+</html>

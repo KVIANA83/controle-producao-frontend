@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de Controle de Produção.">
+    <title>Relatórios | Controle de Produção</title>
+
+    <!-- CSS-->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/relatorios.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/api.js" defer></script>
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/relatorios.js" defer></script>
+</head>
+<body class="app-page">
+
+    <!-- Estrutura principal da aplicação -->
+    <div class="app-layout">
+
+        <!-- Menu lateral de navegação -->
+        <aside class="sidebar">
+
+            <!-- Logo e identificação do sistema -->
+            <a class="sidebar-brand" href="../links/dashboard.html">
+                <img src="../assets/logomarca.png"
+                     alt="Logo Controle de Produção"
+                     class="sidebar-logo">
+                <span>Controle de Produção</span>
+            </a>
+            <!-- Fim sidebar-brand -->
+
+            <!-- Links de navegação entre as páginas -->
+            <nav class="sidebar-nav" aria-label="Menu principal">
+                <a href="../links/dashboard.html">Dashboard</a>
+                <a href="../links/pacientes.html">Pacientes</a>
+                <a href="../links/profissionais.html">Profissionais</a>
+                <a href="../links/atendimentos.html">Atendimentos</a>
+                <a href="../links/relatorios.html" aria-current="page">Relatórios</a>
+            </nav>
+            <!-- Fim sidebar-nav -->
+
+            <!-- Botão para sair do sistema -->
+            <button type="button" id="logout-button" class="btn-logout">
+                Sair
+            </button>
+            <!-- Fim botão de logout -->
+
+        </aside>
+        <!-- Fim sidebar -->
+
+        <!-- Conteúdo principal da página -->
+        <main class="main-content">
+
+            <!-- Cabeçalho da página -->
+            <header class="page-header">
+
+                <!-- Título e identificação do sistema -->
+                <div>
+                    <p class="eyebrow">CONTROLE DE PRODUÇÃO</p>
+                    <h1>Relatórios</h1>
+                </div>
+                <!-- Fim identificação da página -->
+
+                <!-- Área de identificação do usuário logado -->
+                <div class="user-area">
+                    <span id="user-name">Usuário</span>
+                </div>
+                <!-- Fim user-area -->
+
+            </header>
+            <!-- Fim page-header -->
+
+            <!-- Seção para consultar os relatórios por período -->
+            <section class="content-panel">
+
+                <!-- Título e orientação da consulta -->
+                <h2>Consultar produção</h2>
+                <p>Selecione o período para consultar os registros disponíveis.</p>
+
+                <!-- Formulário de filtro por data -->
+                <form id="report-filter-form" class="filter-form">
+
+                    <!-- Campo para informar a data inicial -->
+                    <div class="form-group">
+                        <label for="report-start-date">Data inicial</label>
+                        <input
+                            type="date"
+                            id="report-start-date"
+                            name="dataInicial"
+                        >
+                    </div>
+                    <!-- Fim campo de data inicial -->
+
+                    <!-- Campo para informar a data final -->
+                    <div class="form-group">
+                        <label for="report-end-date">Data final</label>
+                        <input
+                            type="date"
+                            id="report-end-date"
+                            name="dataFinal"
+                        >
+                    </div>
+                    <!-- Fim campo de data final -->
+
+                    <!-- Botão para executar a consulta -->
+                    <button type="submit" class="btn-primary">
+                        Consultar
+                    </button>
+                    <!-- Fim botão Consultar -->
+
+                </form>
+                <!-- Fim report-filter-form -->
+
+                <!-- Área para apresentar mensagens da consulta -->
+                <p id="report-message" class="form-message" role="status"></p>
+
+            </section>
+            <!-- Fim primeiro content-panel -->
+
+            <!-- Seção destinada à apresentação dos resultados -->
+            <section class="content-panel">
+
+                <!-- Título da área de resultados -->
+                <h2>Resultado</h2>
+
+                <!-- Mensagem exibida quando ainda não há resultados -->
+                <div id="report-empty-state" class="empty-state">
+                    <p>
+                        Selecione um período para visualizar os dados.
+                        Os relatórios serão preenchidos conforme os registros disponíveis.
+                    </p>
+                </div>
+                <!-- Fim report-empty-state -->
+
+                <!-- Área onde os resultados serão apresentados -->
+                <div id="report-results" hidden></div>
+                <!-- Fim report-results -->
+
+            </section>
+            <!-- Fim segundo content-panel -->
+
+        </main>
+        <!-- Fim main-content -->
+
+    </div>
+    <!-- Fim app-layout -->
+
+</body>
+<!-- Fim body -->
+</html>

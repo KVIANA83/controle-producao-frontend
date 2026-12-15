@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Acesso ao sistema Controle de Produção.">
+    <title>Entrar | Controle de Produção</title>
+
+    <!-- CSS-->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="js/script/api.js" defer></script>
+    <script src="js/script/auth.js" defer></script>
+</head>
+<body class="login-page">
+
+    <!-- Container principal da tela de login -->
+    <main class="login-container">
+
+        <!-- Identidade visual do sistema -->
+        <section class="login-brand" aria-label="Identidade do sistema">
+
+            <!-- Logo do Controle de Produção -->
+            <img src="assets/logomarca.png"
+                 alt="Logo Controle de Produção" class="login-logo">
+
+            <!-- Nome e descrição do sistema -->
+            <h1>Controle de Produção</h1>
+            <p>Gestão, acompanhamento e resultados.</p>
+
+        </section>
+
+        <!-- Card de autenticação -->
+        <section class="login-card">
+
+            <!-- Título e orientação para o usuário -->
+            <h2>Acessar o sistema</h2>
+            <p>Informe seus dados para continuar.</p>
+
+            <!-- Formulário de login -->
+            <form id="login-form">
+
+                <!-- Campo de Login -->
+                <div class="form-group">
+                    <label for="login">Login</label>
+                    <input type="login" id="login" name="login"
+                           autocomplete="username" required>
+                </div>
+
+                <!-- Campo de senha -->
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha"
+                           autocomplete="current-password" required>
+                </div>
+
+                <!-- Botão para enviar o formulário -->
+                <button type="submit" class="btn-primary">Entrar</button>
+
+                <!-- Área para mensagens de erro ou retorno do login -->
+                <p id="login-message" class="form-message" role="alert"></p>
+
+            </form>
+        </section>
+    </main>
+</body>
+</html>

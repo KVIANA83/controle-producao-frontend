@@ -1,0 +1,196 @@
+
+/* =========================================================
+   CONTROLE DE PRODUÇÃO
+   Arquivo: login.css
+   Finalidade: estilização da tela de autenticação
+   ========================================================= */
+
+
+/* =========================================================
+   1. ESTRUTURA DA PÁGINA DE LOGIN
+   ========================================================= */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background-color: var(--cor-areia);
+}
+
+/* Container principal do login */
+.login-container {
+    width: 100%;
+    max-width: 950px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    border-radius: 14px;
+    background-color: var(--cor-branco);
+    box-shadow: 0 8px 30px rgba(23, 76, 60, 0.12);
+}
+
+
+/* =========================================================
+   2. ÁREA INSTITUCIONAL
+   Logo e apresentação do sistema
+   ========================================================= */
+
+.login-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 35px;
+    background-color: var(--cor-verde-escuro);
+    color: var(--cor-branco);
+    text-align: center;
+}
+
+/* Logo da aplicação */
+.login-brand img {
+    width: 180px;
+    max-width: 100%;
+    margin-bottom: 25px;
+    object-fit: contain;
+    /* Sombra branca ao redor da logo */
+    filter:
+        drop-shadow(0 0 3px #FFFFFF)
+        drop-shadow(0 0 8px rgba(255, 255, 255, 0.75));
+}
+
+/* Nome do sistema */
+.login-brand h1 {
+    margin-bottom: 12px;
+    font-size: 28px;
+}
+
+/* Texto institucional */
+.login-brand p {
+    color: var(--cor-areia);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   3. CARTÃO DE AUTENTICAÇÃO
+   Área de preenchimento das credenciais
+   ========================================================= */
+
+.login-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 45px;
+}
+
+/* Título do formulário */
+.login-card h2 {
+    margin-bottom: 10px;
+    color: var(--cor-verde-escuro);
+    font-size: 25px;
+}
+
+/* Texto de orientação */
+.login-card > p {
+    margin-bottom: 25px;
+    color: var(--cor-texto-secundario);
+}
+
+
+/* =========================================================
+   4. FORMULÁRIO DE LOGIN
+   Campos de e-mail e senha
+   ========================================================= */
+
+#login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Campos do formulário */
+#login-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+/* Identificação dos campos */
+#login-form label {
+    color: var(--cor-verde-escuro);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Entradas de dados */
+#login-form input {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    outline: none;
+}
+
+/* Destaque durante o preenchimento */
+#login-form input:focus {
+    border-color: var(--cor-verde);
+    box-shadow: 0 0 0 3px rgba(57, 131, 106, 0.12);
+}
+
+/* Botão de autenticação */
+#login-form .btn-primary {
+    width: 100%;
+    margin-top: 8px;
+}
+
+
+/* =========================================================
+   5. MENSAGENS DE AUTENTICAÇÃO
+   ========================================================= */
+
+#login-message {
+    min-height: 20px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   6. RESPONSIVIDADE
+   Adaptação para dispositivos móveis
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    /* Organiza as áreas verticalmente */
+    .login-container {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+
+    /* Reduz o espaço da área institucional */
+    .login-brand {
+        padding: 30px 20px;
+    }
+
+    /* Reduz a dimensão da logo */
+    .login-brand img {
+        width: 115px;
+        margin-bottom: 15px;
+    }
+
+    /* Ajusta o título institucional */
+    .login-brand h1 {
+        font-size: 23px;
+    }
+
+    /* Reduz o espaço do formulário */
+    .login-card {
+        padding: 30px 24px;
+    }
+
+}
