@@ -13,6 +13,7 @@
     <!-- JAVASCRIPT -->
     <script src="../js/api.js" defer></script>
     <script src="../js/auth.js" defer></script>
+    <script src="../js/script.js" defer></script>
     <script src="../js/pacientes.js" defer></script>
 </head>
 <body class="app-page">
@@ -100,23 +101,20 @@
                         <!-- Campo para nome completo -->
                         <div class="form-group">
                             <label for="patient-name">Nome completo</label>
-                            <input type="text" id="patient-name" name="nome" required>
+                            <input type="text" id="patient-name" name="nomePaciente" required>
                         </div>
                         <!-- Fim campo nome -->
 
-                        <!-- Campo para CPF -->
+                        <!-- Campo para informar se o paciente possui TEA -->
                         <div class="form-group">
-                            <label for="patient-document">CPF</label>
-                            <input type="text" id="patient-document" name="cpf">
+                            <label for="patient-tea">Paciente com TEA?</label>
+                            <select id="patient-tea" name="tea" required>
+                                <option value="">Selecione</option>
+                                <option value="true">Sim</option>
+                                <option value="false">Não</option>
+                            </select>
                         </div>
-                        <!-- Fim campo CPF -->
-
-                        <!-- Campo para telefone -->
-                        <div class="form-group">
-                            <label for="patient-phone">Telefone</label>
-                            <input type="tel" id="patient-phone" name="telefone">
-                        </div>
-                        <!-- Fim campo telefone -->
+                        <!-- Fim campo TEA -->
 
                     </div>
                     <!-- Fim form-grid -->
@@ -141,10 +139,9 @@
                         <!-- Cabeçalho da tabela -->
                         <thead>
                             <tr>
-                                <th>Nome</th>
-                                <th>CPF</th>
-                                <th>Telefone</th>
-                                <th>Ações</th>
+                                <th>ID</th>
+                                <th>Nome do Paciente</th>
+                                <th>TEA</th>
                             </tr>
                         </thead>
                         <!-- Fim thead -->
@@ -152,7 +149,7 @@
                         <!-- Corpo da tabela preenchido pelo JavaScript -->
                         <tbody id="patients-table-body">
                             <tr>
-                                <td colspan="4">Nenhum paciente carregado.</td>
+                                <td colspan="3">Carregando pacientes...</td>
                             </tr>
                         </tbody>
                         <!-- Fim tbody -->

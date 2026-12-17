@@ -13,6 +13,7 @@
     <!-- JAVASCRIPT -->
     <script src="../js/api.js" defer></script>
     <script src="../js/auth.js" defer></script>
+    <script src="../js/script.js" defer></script>
     <script src="../js/profissionais.js" defer></script>
 </head>
 <body class="app-page">
@@ -100,23 +101,18 @@
                         <!-- Campo para nome completo -->
                         <div class="form-group">
                             <label for="professional-name">Nome completo</label>
-                            <input type="text" id="professional-name" name="nome" required>
+                            <input type="text" id="professional-name" name="nomeProfissional" required>
                         </div>
                         <!-- Fim campo nome -->
-
-                        <!-- Campo para e-mail -->
-                        <div class="form-group">
-                            <label for="professional-email">E-mail</label>
-                            <input type="email" id="professional-email" name="email">
-                        </div>
-                        <!-- Fim campo e-mail -->
 
                         <!-- Seleção da especialidade -->
                         <div class="form-group">
                             <label for="professional-specialty">Especialidade</label>
+                            <input type="text" id="professional-specialty" name="especialidade" required>
+                            <!--
                             <select id="professional-specialty" name="especialidade">
                                 <option value="">Selecione</option>
-                            </select>
+                            </select> -->
                         </div>
                         <!-- Fim campo especialidade -->
 
@@ -143,10 +139,9 @@
                         <!-- Cabeçalho da tabela -->
                         <thead>
                             <tr>
-                                <th>Nome</th>
+                                <th>ID</th>
+                                <th>Nome do Profissional</th>
                                 <th>Especialidade</th>
-                                <th>E-mail</th>
-                                <th>Ações</th>
                             </tr>
                         </thead>
                         <!-- Fim thead -->
@@ -154,7 +149,7 @@
                         <!-- Corpo da tabela preenchido pelo JavaScript -->
                         <tbody id="professionals-table-body">
                             <tr>
-                                <td colspan="4">Nenhum profissional carregado.</td>
+                                <td colspan="3">Carregando profissionais...</td>
                             </tr>
                         </tbody>
                         <!-- Fim tbody -->
